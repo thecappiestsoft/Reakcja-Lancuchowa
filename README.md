@@ -1,5 +1,7 @@
 # Reakcja Łańcuchowa – wersja deweloperska
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Reakcja Łańcuchowa na CappySoft.pl](https://cappysoft.pl/2026/11/08/reakcja-lancuchowa/)
+
 Błyskawiczne mikrogry z chemii (PL/EN, tryb jasny i ciemny, solo i imprezowy).
 Ta paczka to ta sama gra co opublikowany artefakt, tylko rozbita na osobne pliki,
 żeby łatwiej było ją edytować. Zachowanie i wygląd są identyczne z oryginałem.
