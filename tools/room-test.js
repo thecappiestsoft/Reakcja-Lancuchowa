@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* node tools/room-test.js [solo|klasa|powrot|zadania]   Gra solo i z telefonami całej klasy. Chrome lub Edge, bez internetu. */
+/* node tools/room-test.js [solo|klasa|powrot|zadania|falszywy]   Gra solo i z telefonami całej klasy. Chrome lub Edge, bez internetu. */
 'use strict';
 const path = require('path'), fs = require('fs'), { run, wait } = require('./browser.js'), ROOT = path.resolve(process.env.APP || path.join(__dirname, '..'));
 const txt = 'document.body.innerText', q = s => `document.querySelector('${s}')`, vis = s => `(e=>e&&e.getClientRects().length>0)(${q(s)})`;
@@ -35,5 +35,11 @@ run(ROOT, {
     await P.ev(`document.body.classList.add('is-guest');const e=document.createElement('div');e.id='guest';e.innerHTML='<div class="stage"><div class="play"></div></div>';document.body.append(e);0`);
     for (const id of await T.ev('Object.keys(ENGINES)')) for (let i = 0; i < 6; i++) { const mk = `(()=>{ST.school='tech';const pool=ENGINES.${id}.pool(),it=pool[${i * 7}%pool.length];const g=Room.seeded(${i + 1},()=>ENGINES.${id}.make(it));const k=Room.keyOf('${id}',it);return JSON.stringify([Room.byKey('${id}',k)===it&&k,g.ins,g.review,g.note])})()`, a = await T.ev(mk), c = await P.ev(mk); if (a !== c || JSON.parse(a).some(x => !x || /undefined|NaN/.test(x))) bad.push(id + ' ' + a.slice(0, 120)); if (i) continue; const w = await P.ev(`(()=>{const el=document.querySelector('#guest .play'),pool=ENGINES.${id}.pool();const cl=ENGINES.${id}.make(pool[0]).render(el,{speed:1,onKey:null,paused:()=>false,done(){}});const r=document.documentElement.scrollWidth>375;cl&&cl();return r})()`); if (w) wide.push(id); if (id === 'table') { await P.ev(`ENGINES.table.make(ENGINES.table.pool()[0]).render(document.querySelector('#guest .play'),{speed:1,paused:()=>false,done(){}});0`); if (await P.ev(`(e=>e.scrollWidth>e.clientWidth+1)(document.querySelector('#guest .pt-wrap'))`)) wide.push('układ okresowy'); } await P.shot('rl-m-' + id, 375, 740, true); }
     ok(!bad.length, '17 mikrogier: jednakowe zadania na każdym ekranie ' + bad.join(' | ')); ok(!wide.length, 'mikrogry mieszczą się na telefonie ' + wide.join());
+  },
+  /** Pokój prowadzony przez obcą osobę nie może uruchomić kodu na telefonie. */
+  async falszywy(b, ok) {
+    const T = await boot(b); const [p] = await open(T, b, 1); const x = '"><img src=x onerror=window.__zle=1>', set = s => T.ev(`(x=>{const h=Room.host;h.setTeams([{id:'t0',name:x,color:'red'+x}],'auto');h.people.forEach(q=>h.setData(q.id,{s:x}));h.setState(${s})})(${JSON.stringify(x)});0`);
+    const clean = async (t, n) => { await p.until(`${txt}.includes(${JSON.stringify(t)})`); await wait(300); ok(await p.ev('!window.__zle&&!document.querySelector("#guest img")'), n); };
+    await set(`{phase:'over',n:1,of:x,lang:'pl'}`); await clean('Koniec gry', 'obce znaczniki na końcu gry'); await set(`{phase:x,n:x,lang:x}`); await clean('Jesteś w pokoju', 'obce znaczniki w poczekalni'); await set(`{phase:'play',n:2,id:x,key:x,seed:x,speed:x,time:x,lang:'pl'}`); await clean('Odśwież stronę', 'nieznana mikrogra');
   }
 });

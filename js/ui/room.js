@@ -102,24 +102,24 @@ const Room=(()=>{
   /* ---------- telefon ---------- */
   function useGuest(r){guest=r;document.body.classList.add('is-guest');const el=document.createElement('div');el.id='guest';document.body.append(el);
     let seen=null,mode='',run=null,mine={},wrong=[];
-    const st=()=>r.state||{};const team=()=>{const t=r.teams.findIndex(x=>r.me&&x.id===r.me.team);return t<0?null:{n:TEAMS()[t],c:r.teams[t].color}};
+    const st=()=>r.state||{};const team=()=>{const t=r.teams.findIndex(x=>r.me&&x.id===r.me.team);const c=t<0?'':String(r.teams[t].color);return t<0||!TEAMS()[t]?null:{n:TEAMS()[t],c:/^[\w#(),.%\s-]+$/.test(c)?c:''}} /* dane z sieci trafiają do HTML: tylko sprawdzone kolory i liczby */;
     const frame=(html,play)=>{const t=team();el.innerHTML=`<header>${t?`<span class="swatch" style="background:${t.c}"></span><b>${t.n}</b>`:`<b>${esc2(tr('brand'))}</b>`}<span>${esc2(r.me&&r.me.nick||'')}</span></header>${play?'':`<main>${html}</main><footer><button class="iconbtn" type="button" data-leave>${L('Wyjdź z pokoju','Leave the room')}</button><a href="https://cappysoft.pl" target="_blank" rel="noopener">© 2026 CappySoft.pl</a></footer>`}`;const b=el.querySelector('[data-leave]');if(b)b.onclick=leave};
     const stop=()=>{if(run){run.off=true;cancelAnimationFrame(run.raf);if(run.clean)run.clean();run=null}};
     const wait=(h,p)=>frame(`<h1>${h}</h1><p>${p}</p>`);
-    function draw(){const s=st(),over=['ended','kicked','left','replaced'].includes(r.status);if(s.lang&&s.lang!==LANG){setLang(s.lang)}
+    function draw(){const s=st(),over=['ended','kicked','left','replaced'].includes(r.status);if((s.lang==='pl'||s.lang==='en')&&s.lang!==LANG){setLang(s.lang)}
       if(over){stop();return wait(r.status==='replaced'?esc2(KR.errorText('replaced',LANG)):L('Pokój jest zamknięty','The room is closed'),'')}
       if(s.phase==='play'){if(seen===null){seen=s.n;mine={};return wait(L('Jesteś w grze','You are in the game'),L('Dołączysz przy następnej mikrogrze.','You will join in the next microgame.'))}
         if(s.n!==seen){seen=s.n;if(s.n===1)wrong=[];begin(s)}return}
       stop();const d=r.data||{};
       if(s.phase==='result'){if(seen===null)seen=s.n;const t=mine.n===s.n;if(t&&!mine.ok&&!mine.logged){mine.logged=true;wrong.push(mine.g.review)}
-        return frame(t?`<div class="g-res ${mine.ok?'ok':'bad'}">${mine.ok?L('DOBRZE!','NICE!'):L('PUDŁO!','MISS!')}</div>${mine.ok?'':`<div class="g-note">${mine.g.note}</div>`}<p>${L('Twoje punkty','Your points')}: <b>${d.s||0}</b></p>`:`<h1>${L('Zaraz następna mikrogra','Next microgame soon')}</h1>`)}
-      if(s.phase==='over'){seen=0;return frame(`<h1>${L('Koniec gry!','Game over!')}</h1><p class="g-score"><b>${d.s||0}</b> / ${s.of}</p>${wrong.length?`<h2>${L('Do powtórki','To revise')}</h2><ul class="review">${[...new Set(wrong)].map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:''}<p>${L('Wynik drużyn jest na wspólnym ekranie.','Team results are on the shared screen.')}</p>`)}
+        return frame(t?`<div class="g-res ${mine.ok?'ok':'bad'}">${mine.ok?L('DOBRZE!','NICE!'):L('PUDŁO!','MISS!')}</div>${mine.ok?'':`<div class="g-note">${mine.g.note}</div>`}<p>${L('Twoje punkty','Your points')}: <b>${+d.s||0}</b></p>`:`<h1>${L('Zaraz następna mikrogra','Next microgame soon')}</h1>`)}
+      if(s.phase==='over'){seen=0;return frame(`<h1>${L('Koniec gry!','Game over!')}</h1><p class="g-score"><b>${+d.s||0}</b> / ${+s.of||0}</p>${wrong.length?`<h2>${L('Do powtórki','To revise')}</h2><ul class="review">${[...new Set(wrong)].map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:''}<p>${L('Wynik drużyn jest na wspólnym ekranie.','Team results are on the shared screen.')}</p>`)}
       seen=0;wait(L('Jesteś w pokoju','You are in the room'),L('Gra zacznie się, gdy uruchomi ją osoba prowadząca. Trzymaj palce w gotowości!','The game starts when the host is ready. Fingers at the ready!'))}
     function begin(s){stop();const eng=ENGINES[s.id],it=byKey(s.id,s.key);if(!it)return wait(L('Odśwież stronę','Reload the page'),L('Telefon ma inną wersję gry niż wspólny ekran.','This phone has a different version of the game than the shared screen.'));
       const g=seeded(s.seed,()=>eng.make(it)),me=run={off:false};mine={n:s.n,g,ok:false};frame('',true);
       const box=document.createElement('div');box.className='stage';box.innerHTML=`<div class="play"></div><div class="fuse"><i></i></div><div class="ov intro"><div><div class="verb">${eng.verb}</div><div class="ins">${fmt(g.ins)}</div></div></div>`;el.append(box);
       setTimeout(()=>{if(me.off)return;box.querySelector('.ov').remove();const t0=performance.now(),bar=box.querySelector('.fuse i');let fin=false;
-        const api={speed:s.speed,onKey:null,paused:()=>false,done(ok){if(fin||me.off)return;fin=true;cancelAnimationFrame(me.raf);me.api=null;mine.ok=ok;send(s.n,ok);setTimeout(()=>{if(me.off)return;stop();if(st().phase==='play'&&st().n===s.n)wait(L('Gotowe','Done'),L('Czekamy na resztę klasy.','Waiting for the rest of the class.'));else draw()},ok?150:400)}};
+        const api={speed:+s.speed||1,onKey:null,paused:()=>false,done(ok){if(fin||me.off)return;fin=true;cancelAnimationFrame(me.raf);me.api=null;mine.ok=ok;send(s.n,ok);setTimeout(()=>{if(me.off)return;stop();if(st().phase==='play'&&st().n===s.n)wait(L('Gotowe','Done'),L('Czekamy na resztę klasy.','Waiting for the rest of the class.'));else draw()},ok?150:400)}};
         me.api=api;me.clean=g.render(box.querySelector('.play'),api);
         const tick=()=>{if(me.off||fin)return;const f=(performance.now()-t0)/s.time;bar.style.width=Math.max(0,100-f*100)+'%';box.querySelector('.fuse').classList.toggle('hurry',f>.7);if(f>=1)return api.done(false);me.raf=requestAnimationFrame(tick)};me.raf=requestAnimationFrame(tick)},INTRO)}
     function send(n,ok){mine.sent=true;r.send('done',{n,ok}).catch(()=>{})}
