@@ -34,4 +34,4 @@ body.is-guest>:not(#guest):not(dialog){display:none!important}
 .g-note b{color:#C2185B}
 .g-score b{font-family:var(--f-mono);font-size:64px;line-height:1}
 /* cały układ okresowy naraz: na czas nikt nie powinien szukać pierwiastka poza ekranem */
-@media (max-width:560px){#guest .pt-wrap{padding:6px 4px 12px}#guest .pt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px}#guest .el{aspect-ratio:auto;height:52px;font-size:12px;border-width:1px;border-radius:4px;letter-spacing:-.04em}#guest .el small{display:none}}
+@media (max-width:560px){#guest .pt-wrap{padding:6px 4px 12px}#guest .pt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px}#guest .el{aspect-ratio:auto;height:52px;font-size:11px;border-width:1px;border-radius:4px;letter-spacing:-.06em}#guest .el small{display:none}}
