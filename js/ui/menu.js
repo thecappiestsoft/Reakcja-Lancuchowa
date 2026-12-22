@@ -34,10 +34,10 @@ function getBest(){try{return +localStorage.getItem(bestKey())||0}catch(e){retur
 function setBest(v){try{localStorage.setItem(bestKey(),v)}catch(e){}}
 function renderBest(){const b=getBest();$('#bestLine').textContent=ST.mode==='solo'&&b?L(`Twój rekord na tym poziomie: ${b}`,`Your record at this level: ${b}`):''}
 function renderMenu(){const party=ST.mode==='party';$('#players').hidden=!party;$('#playerBtns').hidden=!party;
-  $('#modeHelp').textContent=party?L('Gracze zmieniają się po każdej mikrogrze. Każdy ma 3 życia. Wygrywa ostatni z kolbą w ręku.','Players take turns after every microgame. Everyone has 3 lives. The last one holding a flask wins.'):L('4 życia. Graj, aż skończą się kolby.','4 lives. Play until your flasks run out.');
+  $('#modeHelp').hidden=ST.mode==='class';$('#modeHelp').textContent=party?L('Gracze zmieniają się po każdej mikrogrze. Każdy ma 3 życia. Wygrywa ostatni z kolbą w ręku.','Players take turns after every microgame. Everyone has 3 lives. The last one holding a flask wins.'):L('4 życia. Graj, aż skończą się kolby.','4 lives. Play until your flasks run out.');
   if(party)renderPlayers();
   $('#diffHelp').textContent=DIFF_TXT[ST.diff]()+(ST.school==='sp'?'':ST.diff==='easy'?L(' Bez zadań z zakresu rozszerzonego.',' No advanced-level tasks.'):L(' Z zadaniami z zakresu rozszerzonego.',' Includes advanced-level tasks.'))+(ST.school==='tech'?L(' Plus zadania technikalne: procesy przemysłowe, miareczkowanie, BHP.',' Plus technical-school tasks: industrial processes, titration, lab safety.'):'');
-  renderCats();renderEngs();renderBest()}
+  renderCats();renderEngs();renderBest();Room.menu()}
 function updSound(){$('#soundBtn').textContent=L('Dźwięk: ','Sound: ')+(soundOn?L('wł.','on'):L('wył.','off'));$('#soundBtn').setAttribute('aria-pressed',soundOn)}
 $('#soundBtn').onclick=()=>{soundOn=!soundOn;updSound()};
 
@@ -49,6 +49,6 @@ function setLang(l){LANG=l==='en'?'en':'pl';try{localStorage.setItem('rl-lang',L
   document.querySelectorAll('#langSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   document.querySelectorAll('[data-lang-block]').forEach(b=>b.hidden=b.dataset.langBlock!==LANG);
   const prev=DEF_NAMES[LANG==='pl'?'en':'pl'];ST.names=ST.names.map((n,i)=>n===prev[i]?DEF_NAMES[LANG][i]:n.replace(/^(Gracz|Player) (\d)$/,(m,a,d)=>L('Gracz ','Player ')+d));
-  updSound();updTheme();renderMenu();
+  updSound();updTheme();renderMenu();Room.sync();
   if(!$('#bio').hidden)setHash(bioHash());else if(!$('#menu').hidden)setHash(menuHash())}
 document.querySelectorAll('#langSw button').forEach(b=>b.onclick=()=>{if(b.dataset.lang!==LANG)setLang(b.dataset.lang)});

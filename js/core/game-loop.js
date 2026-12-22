@@ -10,7 +10,7 @@ function nextGame(){const cands=[];
   let items=ch.items.filter(it=>!G.recent.includes(it.key));if(!items.length){G.recent=G.recent.filter(k=>!ch.items.some(it=>it.key===k));items=ch.items}
   const w=items.map(it=>ST.school==='sp'?1:(it.lv===1?1:2));let rr=Math.random()*w.reduce((a,b)=>a+b,0),it=items[0];for(let i=0;i<items.length;i++){rr-=w[i];if(rr<=0){it=items[i];break}}
   G.recent.push(it.key);if(G.recent.length>40)G.recent.shift();G.lastEngine=ch.id;
-  const eng=ENGINES[ch.id];const g=eng.make(it);g.verb=eng.verb;g.time=eng.base*DIFF[ST.diff].f*(ST.school==='sp'?1.1:1)/G.speed;return g}
+  const eng=ENGINES[ch.id];const g=G.seed!=null?Room.seeded(G.seed,()=>eng.make(it)):eng.make(it);g.id=ch.id;if(G.cls)g.key=Room.keyOf(ch.id,it);g.verb=eng.verb;g.time=eng.base*DIFF[ST.diff].f*(ST.school==='sp'?1.1:1)/G.speed;return g}
 
 function startGame(){
   if(!Object.keys(ENGINES).some(id=>ST.engines.has(id)&&engAvail(id))){show('menu');$('#bestLine').textContent=L('Brak zadań dla tego wyboru. Włącz więcej działów lub mikrogier.','No tasks for this selection. Switch on more topics or microgames.');return}
@@ -18,7 +18,7 @@ function startGame(){
   const players=(party?ST.names:[L('Ty','You')]).map((n,i)=>({name:(n||'').trim()||(L('Gracz ','Player ')+(i+1)),lives:party?3:4,max:party?3:4,score:0,color:COLORS[i]}));
   G={players,turn:0,count:0,speed:1,recent:[],lastEngine:null,mistakes:[],token:Math.random(),phase:null,paused:false,onKey:null,faster:false,party};
   show('game');renderHud();beginRound()}
-function show(id){['menu','bio','game','over'].forEach(s=>$('#'+s).hidden=s!==id);$('#tabs').hidden=id==='game';$('#langSw').hidden=id==='game';
+function show(id){['menu','bio','game','klasa','over'].forEach(s=>$('#'+s).hidden=s!==id);$('#tabs').hidden=$('#langSw').hidden=id==='game'||id==='klasa';
   document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===(id==='bio'?'bio':'menu'))t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   try{window.scrollTo({top:0})}catch(e){}}
 function goMenu(){G=null;show('menu');renderMenu();setHash(menuHash())}

@@ -2,7 +2,7 @@
 
 🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Reakcja Łańcuchowa na CappySoft.pl](https://cappysoft.pl/2026/11/08/reakcja-lancuchowa/)
 
-Błyskawiczne mikrogry z chemii (PL/EN, tryb jasny i ciemny, solo i imprezowy).
+Błyskawiczne mikrogry z chemii (PL/EN, tryb jasny i ciemny, solo, imprezowy i cała klasa naraz).
 Ta paczka to ta sama gra co opublikowany artefakt, tylko rozbita na osobne pliki,
 żeby łatwiej było ją edytować. Zachowanie i wygląd są identyczne z oryginałem.
 
@@ -14,6 +14,24 @@ Nie trzeba niczego instalować ani budować.
 - **Z serwerem lokalnym** (wygodniejsze przy edycji):
   `npm run dev` → http://localhost:5173
   albo `python3 -m http.server 5173`
+
+## Cała klasa naraz
+
+Tryb **Cała klasa · telefony**: na wspólnym ekranie wybierz drużyny (2–4) i liczbę mikrogier, otwórz pokój
+i pokaż kod QR. Każdy telefon dostaje tę samą mikrogrę w tej samej chwili, z tym samym czasem i kolejnością odpowiedzi.
+
+- Rozwiązanie i procent dobrych wyników widać dopiero, gdy skończą wszyscy albo minie czas.
+- Drużyny przydziela gra. Porównuje je procentem dobrych wyników, więc nie muszą być równe.
+- Własne punkty widać tylko na własnym telefonie, na wspólnym ekranie nie ma rankingu osób.
+- Na końcu jest lista „Do powtórki”: zadania, z którymi klasa miała najwięcej kłopotu.
+- Bez kont i nazwisk, z losowymi pseudonimami. Po odświeżeniu strony gra i telefony wracają do pokoju.
+- Pokój potrzebuje internetu. Tryby solo i imprezowy działają bez niego i niczego nie wysyłają.
+
+Kod pokoju: `js/ui/room.js`, połączenie: `js/core/kapi-room.js` (kopia modułu KapiRoom, nie zmieniać tutaj).
+
+## Testy
+
+`npm run build`, a potem `node tools/room-test.js` (Chrome lub Edge, bez internetu). Części osobno: `solo`, `klasa`, `powrot`, `zadania`.
 
 ## Jeden plik do publikacji
 
@@ -46,8 +64,11 @@ js/
   games/helpers.js         – opisy mikrogier i funkcje pomocnicze (atom, jony, pH…)
   core/game-loop.js        – pętla gry: rundy, czas, punkty, życia, wyniki
   ui/pause.js, ui/theme.js – pauza i motyw
+  ui/room.js               – cała klasa naraz (pokój z telefonami)
+  core/kapi-room.js        – połączenie telefonów (moduł KapiRoom)
   main.js                  – start aplikacji
 tools/build.py             – składanie do jednego pliku
+tools/room-test.js         – testy gry i pokoju w przeglądarce
 ```
 
 ## Ważne przy edycji

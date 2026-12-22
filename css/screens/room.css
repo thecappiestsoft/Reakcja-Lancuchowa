@@ -1,0 +1,37 @@
+/* ---------- cała klasa: panel w menu, okno z kodem, ekran telefonu ---------- */
+.class-box h3{font-size:14px;margin:12px 0 6px}
+.room-row{margin-top:14px}
+.start-row .iconbtn{min-height:44px}
+#startBtn:disabled{opacity:.45;cursor:not-allowed}
+.room-dlg{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);margin:auto;overflow:auto;border:3px solid var(--edge);border-radius:22px;background:var(--surface);color:var(--fg);padding:16px}
+.room-dlg::backdrop{background:var(--overlay)}
+.room-dlg>.row{justify-content:space-between;margin-bottom:10px}
+.room-dlg h2{font-family:var(--f-display);margin:0;font-size:26px}
+.room-dlg summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;text-decoration:underline}
+.kr{--kr-bg:var(--surface);--kr-fg:var(--fg);--kr-accent:var(--inv-bg);--kr-accent-fg:var(--inv-fg);--kr-muted:var(--muted);--kr-error:var(--litmus);--kr-line:var(--edge);--kr-radius:14px;--kr-font:700 1rem/1.45 var(--f-body)}
+#classStage{height:clamp(480px,74vh,760px)}
+#classStage .play{font-size:1.1em}
+#classStage .result{overflow:auto}
+.room-sub{margin:6px 0 0;font-weight:800;font-size:clamp(16px,2.4vw,22px)}
+#classStage .ov .big{margin-top:18px;color:#fff}
+#classCount{white-space:nowrap}
+body.is-guest>:not(#guest):not(dialog){display:none!important}
+#guest{min-height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+#guest header{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:800}
+#guest header span:last-child{margin-left:auto;font-size:14px;color:var(--muted)}
+#guest main{flex:1;padding:20px 16px}
+#guest main,#guest header,#guest footer{background:var(--surface)}
+#guest h1{font-family:var(--f-display);font-size:34px;line-height:1.05;margin:0 0 12px}
+#guest h2{font-family:var(--f-display);font-size:20px;margin:22px 0 0}
+#guest p{font-size:18px;font-weight:700}
+#guest footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 16px 18px;font-size:14px}
+#guest footer a{color:var(--muted)}
+#guest footer .iconbtn{min-height:44px}
+#guest>.stage{flex:1;height:auto;min-height:440px;border-radius:0;border-width:3px 0 0;box-shadow:none}
+.g-res{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;margin:10px 0 18px}
+.g-res.ok{color:var(--leaf)}.g-res.bad{color:var(--litmus)}
+.g-note{background:var(--card);color:var(--ink);border:3px solid var(--sun);border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px}
+.g-note b{color:#C2185B}
+.g-score b{font-family:var(--f-mono);font-size:64px;line-height:1}
+/* cały układ okresowy naraz: na czas nikt nie powinien szukać pierwiastka poza ekranem */
+@media (max-width:560px){#guest .pt-wrap{padding:6px 4px 12px}#guest .pt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px}#guest .el{aspect-ratio:auto;height:52px;font-size:12px;border-width:1px;border-radius:4px;letter-spacing:-.04em}#guest .el small{display:none}}

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/games/balance.css">
 <link rel="stylesheet" href="css/games/table.css">
 <link rel="stylesheet" href="css/screens/over.css">
+<link rel="stylesheet" href="css/screens/room.css">
 <link rel="stylesheet" href="css/components/switches.css">
 <link rel="stylesheet" href="css/screens/bio.css">
 <link rel="stylesheet" href="css/components/brand.css">
@@ -75,8 +76,10 @@
         <div class="chips" id="modeChips">
           <button class="chip" type="button" data-v="solo" aria-pressed="true" data-t="solo">Solo</button>
           <button class="chip" type="button" data-v="party" aria-pressed="false" data-t="party">Imprezowy · 2–4 graczy</button>
+          <button class="chip" type="button" data-v="class" aria-pressed="false" data-t="klasa">Cała klasa · telefony</button>
         </div>
         <p class="help" id="modeHelp">4 życia. Graj, aż skończą się kolby.</p>
+        <div class="class-box" id="classBox" hidden></div>
         <div class="players" id="players" hidden></div>
         <div class="row" id="playerBtns" hidden style="margin-top:8px">
           <button class="chip" type="button" id="addP" data-t="addP">+ gracz</button>
@@ -113,6 +116,8 @@
     <div class="start-row">
       <button class="big" id="startBtn" type="button" data-t="start">Start!</button>
       <span class="stat" id="bestLine"></span>
+      <button class="iconbtn" type="button" id="joinBtn" data-t="haveCode">Mam kod pokoju</button>
+      <span class="stat" id="roomMsg" role="status"></span>
     </div>
   </section>
 
@@ -292,6 +297,21 @@
     </div>
   </section>
 
+  <!-- ================= CAŁA KLASA ================= -->
+  <section id="klasa" hidden>
+    <div class="hud">
+      <div class="hud-left" id="classHud"></div>
+      <div class="row">
+        <span class="pill" id="classCount" role="status"></span>
+        <button class="iconbtn" id="classQuit" type="button" data-t="quit">Zakończ</button>
+      </div>
+    </div>
+    <div class="stage" id="classStage">
+      <div class="play"></div>
+      <div class="fuse"><i id="classBurn"></i></div>
+    </div>
+  </section>
+
   <!-- ================= OVER ================= -->
   <section id="over" hidden>
     <div class="over-card" id="overCard"></div>
@@ -332,6 +352,8 @@
 <script src="js/core/game-loop.js"></script>
 <script src="js/ui/pause.js"></script>
 <script src="js/ui/theme.js"></script>
+<script src="js/core/kapi-room.js"></script>
+<script src="js/ui/room.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
