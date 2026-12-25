@@ -4,7 +4,7 @@
    Bez pokoju gra działa jak dotąd i niczego nie wysyła. Połączenie: js/core/kapi-room.js (kopia modułu, nie zmieniać tutaj).
    ============================================================ */
 const Room=(()=>{
-  const KR=window.KapiRoom,HASH=location.hash,INTRO=1700,GRACE=2500;
+  const KR=window.CappyRoom,HASH=location.hash,INTRO=1700,GRACE=2500;
   const TEAMS=()=>L(['Kwasy','Zasady','Sole','Tlenki'],['Acids','Bases','Salts','Oxides']);
   const SET={teams:2,of:10};
   let host=null,guest=null,opening=false,timers=[];
@@ -17,7 +17,7 @@ const Room=(()=>{
     return o}
   const problem=()=>KR?KR.support():'unsupported';
   const say=t=>{const e=$('#roomMsg');if(e)e.textContent=t||''};
-  const err=e=>say(KR?KR.errorText(e,LANG):'KapiRoom');
+  const err=e=>say(KR?KR.errorText(e,LANG):'CappyRoom');
   const phones=()=>host?host.people.filter(p=>p.online&&!p.pilot):[];
 
   /** Ta sama „losowość” na wszystkich ekranach: identyczne zadanie, liczby i kolejność odpowiedzi. */

@@ -27,7 +27,7 @@ i pokaż kod QR. Każdy telefon dostaje tę samą mikrogrę w tej samej chwili, 
 - Bez kont i nazwisk, z losowymi pseudonimami. Po odświeżeniu strony gra i telefony wracają do pokoju.
 - Pokój potrzebuje internetu. Tryby solo i imprezowy działają bez niego i niczego nie wysyłają.
 
-Kod pokoju: `js/ui/room.js`, połączenie: `js/core/kapi-room.js` (kopia modułu KapiRoom, nie zmieniać tutaj).
+Kod pokoju: `js/ui/room.js`, połączenie: `js/core/kapi-room.js` (kopia modułu CappyRoom, nie zmieniać tutaj).
 
 ## Testy
 
@@ -65,7 +65,7 @@ js/
   core/game-loop.js        – pętla gry: rundy, czas, punkty, życia, wyniki
   ui/pause.js, ui/theme.js – pauza i motyw
   ui/room.js               – cała klasa naraz (pokój z telefonami)
-  core/kapi-room.js        – połączenie telefonów (moduł KapiRoom)
+  core/kapi-room.js        – połączenie telefonów (moduł CappyRoom)
   main.js                  – start aplikacji
 tools/build.py             – składanie do jednego pliku
 tools/room-test.js         – testy gry i pokoju w przeglądarce
