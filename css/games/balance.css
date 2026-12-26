@@ -11,3 +11,4 @@
 .tal.ok{border-color:var(--leaf);color:#9FF0CB}
 .tal b{color:var(--sun)}
 .hint{text-align:center;font-size:13px;color:var(--sun-2);font-weight:700;padding:0 14px}
+@media (max-width:560px){.coef .c{min-width:46px;min-height:44px}.coef .m{min-width:46px;min-height:36px;font-size:22px;line-height:1}}
