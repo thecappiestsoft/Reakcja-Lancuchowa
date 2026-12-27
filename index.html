@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reakcja Łańcuchowa</title>
+<meta name="cappy-a11y" content="v1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +37,7 @@
 <link rel="stylesheet" href="css/games/stop.css">
 <link rel="stylesheet" href="css/games/gear.css">
 <link rel="stylesheet" href="css/layout/footer.css">
+<link rel="stylesheet" href="css/cappy-a11y.css">
 <!-- Motyw ustawiany przed pierwszym malowaniem, żeby nie migało -->
 <script src="js/boot/theme-boot.js"></script>
 </head>
@@ -100,6 +102,12 @@
           <button class="chip" type="button" data-v="hard" aria-pressed="false" data-t="hard">Trudna</button>
         </div>
         <p class="help" id="diffHelp"></p>
+        <h2 style="margin-top:16px" data-t="czas">Czas na zadanie</h2>
+        <div class="chips" id="czasChips">
+          <button class="chip" type="button" data-v="1" aria-pressed="true" data-t="czas1">Zwykły</button>
+          <button class="chip" type="button" data-v="3" aria-pressed="false" data-t="czas3">Trzy razy dłuższy</button>
+          <button class="chip" type="button" data-v="0" aria-pressed="false" data-t="czas0">Bez limitu</button>
+        </div>
       </div>
       <div class="panel wide">
         <h2 data-t="cats">Działy</h2>
@@ -355,5 +363,6 @@
 <script src="js/core/kapi-room.js"></script>
 <script src="js/ui/room.js"></script>
 <script src="js/main.js"></script>
+<script src="js/cappy-a11y.js"></script>
 </body>
 </html>

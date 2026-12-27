@@ -1,0 +1,11 @@
+/* cappy-a11y v1 – wspólna warstwa */
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+.a11y-skok { position: fixed; left: 8px; top: 8px; z-index: 99; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 700; } .a11y-skok:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+main:focus, [role=main]:focus { outline: none; }
+th { position: relative; }
+/* kontrast (1.4.3) */
+.formula-badge > b, .myth .lbl { color: #b80f4c !important; } .real .lbl { color: #0a6243 !important; } [data-theme=dark] .myth .lbl { color: #ff7fab !important; } [data-theme=dark] .real .lbl { color: #4fd6a3 !important; } .realhero b { color: #0a6243 !important; } [data-theme=dark] .realhero b { color: #4fd6a3 !important; } b > sup, b > sub { color: #b80f4c; } [data-theme=dark] b > sup, [data-theme=dark] b > sub { color: #ff7fab; } .bio-sec ol li .y { color: #b80f4c !important; } [data-theme=dark] .bio-sec ol li .y, [data-theme=dark] .formula-badge > b { color: #ff7fab !important; } .quotes > blockquote:nth-child(3n) { background-color: #c2134f; } [data-theme=dark] .quotes > blockquote:nth-child(3n) { background-color: #8c1140; color: #fff; } [data-theme=dark] .fiction b { color: #611c10 !important; } :root:root[data-theme=dark] { --inv-accent: #611c10; --inv-sub: #3d3126; } .eng.eng { opacity: 1; } .eng[aria-pressed=false] { border-style: dashed; } .eng:disabled { opacity: 1; border-style: dashed; color: var(--muted); } .eng:disabled b { color: inherit; } .chip .n { opacity: 1; }
+/* 320 px (1.4.10) */
+@media (max-width: 400px) { h1 { font-size: 2.6rem !important; overflow-wrap: anywhere; } .hero > * { min-width: 0; overflow-wrap: anywhere; } }
+@media (max-width: 480px) { .top, .top .row { flex-wrap: wrap; min-width: 0; } .row > *, .tabs, .hero > *, .panel { min-width: 0; max-width: 100%; } .tabs { flex-wrap: wrap; } }

@@ -2,7 +2,7 @@
    USTAWIENIA / MENU
    ============================================================ */
 const COLORS=['#FF3D7F','#2F5BFF','#12A874','#FF8A1F'];
-const ST={mode:'solo',school:'sp',diff:'mid',cats:new Set(['uklad','wzory','reakcje','ph','org','lab','oblicz']),engines:null,names:DEF_NAMES.pl.slice()};
+const ST={mode:'solo',school:'sp',diff:'mid',cats:new Set(['uklad','wzory','reakcje','ph','org','lab','oblicz']),engines:null,czas:(()=>{try{const v=localStorage.getItem('rl-czas');return ['0','1','3'].includes(v)?v:'1'}catch(e){return '1'}})(),names:DEF_NAMES.pl.slice()};
 const DIFF={easy:{f:1.4},mid:{f:1},hard:{f:.75}};
 const DIFF_TXT={easy:()=>L('Więcej czasu, spokojniejsze tempo.','More time, calmer pace.'),
   mid:()=>L('Standardowe tempo. Przyspiesza co 5 mikrogier.','Standard pace. Speeds up every 5 microgames.'),
@@ -13,6 +13,7 @@ const ALLSETS=()=>Object.keys(ENGINES).map(id=>ENGINES[id].pool());
 
 function chipGroup(id,key,after){const box=$(id);box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!b.dataset.v)return;ST[key]=b.dataset.v;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after()})}
 chipGroup('#modeChips','mode',renderMenu);chipGroup('#schoolChips','school',renderMenu);chipGroup('#diffChips','diff',renderMenu);
+chipGroup('#czasChips','czas',()=>{try{localStorage.setItem('rl-czas',ST.czas)}catch(e){}renderMenu()});document.querySelectorAll('#czasChips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ST.czas));
 $('#addP').onclick=()=>{if(ST.names.length<4){ST.names.push(L('Gracz ','Player ')+(ST.names.length+1));renderMenu()}};
 $('#remP').onclick=()=>{if(ST.names.length>2){ST.names.pop();renderMenu()}};
 function renderCats(){const box=$('#catChips');const saved=ST.cats;
@@ -29,7 +30,7 @@ function renderEngs(){const box=$('#engChips');box.innerHTML='';let on=0;
     b.setAttribute('aria-pressed',act);b.innerHTML=`<b>${ENGINES[id].verb}</b>${n?ENG_DESC[LANG][id]:L('Brak zadań dla tych ustawień.','No tasks for these settings.')}`;
     b.onclick=()=>{if(ST.engines.has(id)){if([...ST.engines].filter(e=>engAvail(e)).length>1)ST.engines.delete(id)}else ST.engines.add(id);renderEngs()};box.append(b)}
   $('#engCount').textContent=L(`· ${on} z ${Object.keys(ENGINES).length} włączonych`,`· ${on} of ${Object.keys(ENGINES).length} on`)}
-function bestKey(){return `rl-best-${ST.school}-${ST.diff}`}
+function bestKey(){return `rl-best-${ST.school}-${ST.diff}${ST.czas==='1'?'':'-czas'+ST.czas}`}
 function getBest(){try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}}
 function setBest(v){try{localStorage.setItem(bestKey(),v)}catch(e){}}
 function renderBest(){const b=getBest();$('#bestLine').textContent=ST.mode==='solo'&&b?L(`Twój rekord na tym poziomie: ${b}`,`Your record at this level: ${b}`):''}

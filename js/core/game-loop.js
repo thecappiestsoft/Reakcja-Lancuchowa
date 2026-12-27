@@ -10,7 +10,7 @@ function nextGame(){const cands=[];
   let items=ch.items.filter(it=>!G.recent.includes(it.key));if(!items.length){G.recent=G.recent.filter(k=>!ch.items.some(it=>it.key===k));items=ch.items}
   const w=items.map(it=>ST.school==='sp'?1:(it.lv===1?1:2));let rr=Math.random()*w.reduce((a,b)=>a+b,0),it=items[0];for(let i=0;i<items.length;i++){rr-=w[i];if(rr<=0){it=items[i];break}}
   G.recent.push(it.key);if(G.recent.length>40)G.recent.shift();G.lastEngine=ch.id;
-  const eng=ENGINES[ch.id];const g=G.seed!=null?Room.seeded(G.seed,()=>eng.make(it)):eng.make(it);g.id=ch.id;if(G.cls)g.key=Room.keyOf(ch.id,it);g.verb=eng.verb;g.time=eng.base*DIFF[ST.diff].f*(ST.school==='sp'?1.1:1)/G.speed;return g}
+  const eng=ENGINES[ch.id];const g=G.seed!=null?Room.seeded(G.seed,()=>eng.make(it)):eng.make(it);g.id=ch.id;if(G.cls)g.key=Room.keyOf(ch.id,it);g.verb=eng.verb;g.time=eng.base*DIFF[ST.diff].f*(ST.school==='sp'?1.1:1)/G.speed;if(!G.cls&&G.seed==null&&ST.czas!=='1')g.time=ST.czas==='0'?Infinity:g.time*3;return g}
 
 function startGame(){
   if(!Object.keys(ENGINES).some(id=>ST.engines.has(id)&&engAvail(id))){show('menu');$('#bestLine').textContent=L('Brak zadań dla tego wyboru. Włącz więcej działów lub mikrogier.','No tasks for this selection. Switch on more topics or microgames.');return}
@@ -53,9 +53,9 @@ function result(g,ok){const tok=G.token;G.phase='result';const p=cur();
   G.count++;if(G.count%5===0&&G.speed<1.8){G.speed=Math.round((G.speed+.12)*100)/100;G.faster=true}
   renderHud();
   const good=L(['DOBRZE!','BRAWO!','REAKCJA!','EUREKA!','IDEALNIE!'],['NICE!','BRAVO!','REACTION!','EUREKA!','PERFECT!']),bad=L(['PUDŁO!','UPS!','WYBUCH!','NIESTETY!'],['MISS!','OOPS!','KABOOM!','NOPE!']);
-  const o=overlay('result '+(ok?'ok':'bad'),`<div><div class="word">${pick(ok?good:bad)}</div>${ok?'':`<div class="note">${g.note}</div><div class="tap">${L('Dotknij, aby grać dalej','Tap to keep playing')}</div>`}</div>`);
+  const o=overlay('result '+(ok?'ok':'bad'),`<div><div class="word">${pick(ok?good:bad)}</div>${ok?'':`<div class="note">${g.note}</div><div class="tap">${ST.czas==='1'?L('Dotknij, aby grać dalej','Tap to keep playing'):`<button class="big" type="button">${L('Dalej','Continue')}</button>`}</div>`}</div>`);
   let moved=false;const next=()=>{if(moved||!G||G.token!==tok)return;moved=true;advance()};
-  setTimeout(next,ok?800:3200);if(!ok)setTimeout(()=>{o.onclick=next;G.onKey=k=>{if(k==='Enter'||k===' ')next()}},400)}
+  if(ok||G.cls||ST.czas==='1')setTimeout(next,ok?800:3200);if(!ok)setTimeout(()=>{o.onclick=next;G.onKey=k=>{if(k==='Enter'||k===' ')next()}},400)}
 
 function advance(){G.onKey=null;
   if(!G.party){if(G.players[0].lives<=0)return gameOver()}
