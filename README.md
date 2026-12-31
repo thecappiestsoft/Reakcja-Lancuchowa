@@ -85,3 +85,9 @@ tools/room-test.js         – testy gry i pokoju w przeglądarce
   (format opisują komentarze, np. `Q(kategoria, poziom 1-3, pytanie, [poprawna, błędne…])`).
 - Zapisy w przeglądarce (`localStorage`): `rl-theme`, `rl-lang` i najlepszy wynik.
 - Fonty ładowane są z Google Fonts; offline gra użyje fontów systemowych.
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/Reakcja-Lancuchowa/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
